@@ -378,8 +378,15 @@ lgb_r2    = art["lgb_r2"]
 # ── サイドバー: 物件情報 ────────────────────────────────────────────
 with st.sidebar:
     st.header("物件情報")
-    default_ward = "世田谷区" if "世田谷区" in WARD_LIST else WARD_LIST[0]
-    ward = st.selectbox("区", WARD_LIST, index=WARD_LIST.index(default_ward))
+    # 物件タイプ・学習期間でモデル（=区の候補）が変わっても選んだ区を保つ
+    if st.session_state.get("ward_saved") not in WARD_LIST:
+        st.session_state["ward_saved"] = "世田谷区" if "世田谷区" in WARD_LIST else WARD_LIST[0]
+    st.session_state["ward"] = st.session_state["ward_saved"]
+
+    def _save_ward():
+        st.session_state["ward_saved"] = st.session_state["ward"]
+
+    ward = st.selectbox("区", WARD_LIST, key="ward", on_change=_save_ward)
 
     if prop_type == "mansion":
         area   = st.slider("専有面積（㎡）",   20,  150, 60, 5)
