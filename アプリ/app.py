@@ -813,12 +813,12 @@ with tab4:
         if show_rings:
             for r_km in [5, 10, 15, 20]:
                 rlat, rlon = _ring(r_km)
-                fig_map.add_trace(go.Scattermapbox(
+                fig_map.add_trace(go.Scattermap(
                     lat=rlat, lon=rlon, mode="lines",
                     line=dict(width=1, color="rgba(80,80,80,0.30)"),
                     hoverinfo="none", showlegend=False,
                 ))
-                fig_map.add_trace(go.Scattermapbox(
+                fig_map.add_trace(go.Scattermap(
                     lat=[rlat[15]], lon=[rlon[15]],
                     mode="text", text=[f"{r_km}km"],
                     textfont=dict(size=10, color="gray"),
@@ -826,7 +826,7 @@ with tab4:
                 ))
 
         # 東京駅マーカー
-        fig_map.add_trace(go.Scattermapbox(
+        fig_map.add_trace(go.Scattermap(
             lat=[_TOKYO_ST[0]], lon=[_TOKYO_ST[1]],
             mode="markers+text",
             marker=dict(size=14, color="black"),
@@ -844,7 +844,7 @@ with tab4:
             f"㎡単価: {row['単価_万円/㎡']:,.1f} 万円/㎡"
             for _, row in df_map.iterrows()
         ]
-        fig_map.add_trace(go.Scattermapbox(
+        fig_map.add_trace(go.Scattermap(
             lat=df_map["lat"],
             lon=df_map["lon"],
             mode="markers",
@@ -862,7 +862,7 @@ with tab4:
         ))
 
         fig_map.update_layout(
-            mapbox=dict(
+            map=dict(
                 style="open-street-map",
                 center=dict(lat=35.685, lon=139.730),
                 zoom=zoom_level,
